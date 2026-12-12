@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "ezBiz",
+    "slug": "ezbiz",
+    "scheme": "ezbiz",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "plugins": ["expo-router"],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "android": {
+      "package": "com.ezbiz.app"
+    },
+    "ios": {
+      "bundleIdentifier": "com.ezbiz.app"
+    }
+  }
+}
