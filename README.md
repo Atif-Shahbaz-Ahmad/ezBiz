@@ -1,56 +1,71 @@
-# Welcome to your Expo app 👋
+# ezBiz Mobile Starter
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A shared React Native + Expo starter for the ezBiz FYP.
 
-## Get started
+## Current starter features
 
-1. Install dependencies
+- ezBiz Growth Arrow-inspired branding (navy, green, white)
+- Expo Router navigation
+- Dashboard starter screen
+- Products, Inventory, Orders and More tabs
+- Reusable UI components
+- Mock data only (no real backend or authentication yet)
+- Login and signup starter screens
 
-   ```bash
-   npm install
-   ```
+## Requirements
 
-2. Start the app
+- Node.js LTS
+- npm
+- Expo Go on a physical phone, or Android Studio emulator
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Run locally
 
 ```bash
-npm run reset-project
+npm install
+npx expo install --fix
+npx expo start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Scan the QR code using Expo Go, or press `a` to open an Android emulator.
 
-### Other setup steps
+If dependency versions are adjusted by `npx expo install --fix`, commit the updated `package-lock.json` so all teammates use the same resolved dependencies.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Important
 
-## Learn more
+This is the UI and navigation foundation, not a completed authentication/backend implementation.
+The dashboard figures and product list are mock data. Do not use them as real business records.
 
-To learn more about developing your project with Expo, look at the following resources:
+Before Sprint 1 development, the team must agree whether authentication/database will use Supabase or a custom Node.js API with MongoDB. Do not implement two competing authentication systems.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Suggested team workflow
 
-## Join the community
+1. One person creates this repository and pushes the starter to `main`.
+2. Everyone clones the repository.
+3. Each person creates a feature branch from the latest `main`.
+4. Work in assigned folders/modules and open pull requests.
+5. Review and test pull requests before merging to `main`.
 
-Join our community of developers creating universal apps.
+Example:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+git clone https://github.com/YOUR-ORG/ezbiz-mobile.git
+cd ezbiz-mobile
+npm install
+git checkout -b feature/member-name-sprint-1
+```
+
+Keep `main` stable. Do not push unfinished work directly to `main`.
+
+## Suggested ownership
+
+- Backend/auth member: later owns API/backend repository or `backend/` workspace.
+- Mobile UI member: `app/` and `src/components/`.
+- Integration/testing member: `src/services/`, validation, integration and tests.
+
+The exact ownership can change by sprint. Agree on API contracts before connecting frontend and backend.
+
+## Suggested next steps
+
+- Sprint 1: authentication screens, auth provider, API integration, protected routes and tests.
+- Sprint 2: business onboarding and product CRUD.
+- Sprint 3: inventory, low-stock alerts and customer management.
