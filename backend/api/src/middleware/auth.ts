@@ -5,6 +5,9 @@ import { AppError } from './errorHandler';
 
 export interface AuthenticatedRequest extends Request {
   userId?: string;
+  user?: {
+    id: string;
+  };
 }
 
 export async function requireAuth(
@@ -34,6 +37,7 @@ export async function requireAuth(
     }
 
     req.userId = payload.sub;
+    req.user = { id: payload.sub };
     next();
   } catch (err) {
     if (err instanceof AppError) {

@@ -13,6 +13,7 @@ beforeAll(async () => {
   process.env.NODE_ENV = 'test';
   process.env.JWT_SECRET = 'test-jwt-secret-for-vitest';
   process.env.GOOGLE_CLIENT_ID = '';
+  process.env.SMTP_HOST = '';
 
   const testUri = process.env.TEST_MONGODB_URI?.trim();
   if (testUri) {
